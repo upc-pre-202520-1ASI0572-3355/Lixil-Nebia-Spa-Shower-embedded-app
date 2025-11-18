@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "author": "Moen IoT Development Team",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp32", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -67.2,
+      "left": 172.8,
+      "attrs": { "temperature": "15", "humidity": "60" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht2",
+      "top": -67.2,
+      "left": 268.8,
+      "attrs": { "temperature": "60", "humidity": "40" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -134.4,
+      "left": 57.6,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 105.6,
+      "left": 172.8,
+      "attrs": { "value": "200000" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": 105.6,
+      "left": 268.8,
+      "attrs": { "value": "500000" }
+    }
+  ],
+  "connections": [
+    ["esp32:TX0", "$serialMonitor:RX", "", []],
+    ["esp32:RX0", "$serialMonitor:TX", "", []],
+    ["esp32:3V3", "dht1:VCC", "red", ["h0"]],
+    ["esp32:GND.1", "dht1:GND", "black", ["h0"]],
+    ["esp32:D4", "dht1:SDA", "green", ["h0"]],
+    ["esp32:3V3", "dht2:VCC", "red", ["h0"]],
+    ["esp32:GND.1", "dht2:GND", "black", ["h0"]],
+    ["esp32:D2", "dht2:SDA", "blue", ["h0"]],
+    ["esp32:3V3", "lcd1:VCC", "red", ["h0"]],
+    ["esp32:GND.1", "lcd1:GND", "black", ["h0"]],
+    ["esp32:D21", "lcd1:SDA", "green", ["h0"]],
+    ["esp32:D22", "lcd1:SCL", "yellow", ["h0"]],
+    ["esp32:3V3", "pot1:VCC", "red", ["h0"]],
+    ["esp32:GND.1", "pot1:GND", "black", ["h0"]],
+    ["esp32:A0", "pot1:SIG", "orange", ["h0"]],
+    ["esp32:3V3", "pot2:VCC", "red", ["h0"]],
+    ["esp32:GND.1", "pot2:GND", "black", ["h0"]],
+    ["esp32:A3", "pot2:SIG", "purple", ["h0"]]
+  ],
+  "dependencies": {}
+}
